@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+
+<body>
+
+    <div class="box">
+
+        <div class="container">
+
+            <h1>Zikar Counter</h1>
+
+            <p>Choose the Zikar you want to count</p>
+
+            <select id="zikar">
+
+                <option value="subhanallah">SubhanAllah (سُبْحَانَ اللَّهِ)</option>
+
+                <option value="alhamdulillah">Alhamdulillah (الْحَمْدُ لِلَّهِ)</option>
+
+                <option value="allahu-akbar">Allahu Akbar (اللَّهُ أَكْبَرُ)</option>
+
+                <option value="astaghfirullah">Astaghfirullah (أَسْتَغْفِرُ اللَّهَ)</option>
+
+                <option value="tahlil">La ilaha illallah (لَا إِلَٰهَ إِلَّا اللَّهُ)</option>
+
+            </select>
+
+        </div>
+
+
+        <div class="counter">
+
+            <div class="screen">
+
+                <p id="count">0</p>
+
+            </div>
+            <button class="btn-2" id="reset">↻ Reset</button>
+
+            <button class="btn-1" id="start">+ Count</button>
+
+            <button class="btn-3" id="light">☼ Light</button>
+
+
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+
+
+        let count = 0;
+        const target = 20;
+
+        const countDisplay = document.getElementById("count");
+        const startBtn = document.getElementById("start");
+        const resetBtn = document.getElementById("reset");
+        const lightBtn = document.getElementById("light");
+        const zikarSelect = document.getElementById("zikar");
+
+        // Sound files
+        const zikarSounds = {
+            subhanallah: "sounds/SubhanAllah.mp4",
+            alhamdulillah: "sounds/Alhamdulillah.mp4",
+            "allahu-akbar": "sounds/AllahuAkbar.mp4",
+            astaghfirullah: "sounds/Astaghfirullah.mp4",
+            tahlil: "sounds/Lailaha illallah.mp4"
+        };
+
+        // Create audio object
+        let audio = new Audio();
+        audio.preload = "auto";
+
+        // Check HTML elements
+        if (!countDisplay || !startBtn || !resetBtn || !zikarSelect) {
+
+            console.error("HTML elements are missing!");
+
+        } else {
+
+            // Count button
+            startBtn.addEventListener("click", function () {
+
+                count++;
+
+                countDisplay.textContent = count;
+
+                // Get selected Zikar sound
+                const selectedSound = zikarSounds[zikarSelect.value];
+
+                if (selectedSound) {
+
+                    // Stop previous sound
+                    audio.pause();
+
+                    // Set selected sound
+                    audio.src = selectedSound;
+
+                    // Play sound
+                    audio.currentTime = 0;
+
+                    audio.play().catch(function (error) {
+
+                        console.error("Sound error:", error);
+
+                    });
+
+                }
+
+                // Reset at target
+                if (count >= target) {
+
+                    count = 0;
+
+                    countDisplay.textContent = count;
+
+                }
+
+            });
+
+
+            // Reset button
+            resetBtn.addEventListener("click", function () {
+
+                count = 0;
+
+                countDisplay.textContent = count;
+
+                audio.pause();
+
+                audio.currentTime = 0;
+
+            });
+
+
+            // Zikar selection change
+            zikarSelect.addEventListener("change", function () {
+
+                count = 0;
+
+                countDisplay.textContent = count;
+
+                audio.pause();
+
+                audio.currentTime = 0;
+
+            });
+
+
+            // Light mode
+            if (lightBtn) {
+
+                lightBtn.addEventListener("click", function () {
+
+                    document.body.classList.toggle("light-mode");
+
+                });
+
+            }
+
+        }
+
+        // Detect missing audio files
+        audio.addEventListener("error", function () {
+
+            console.error(
+                "Audio file could not be loaded. Check your sounds folder and filenames."
+            );
+
+        });
+
+
+    </script>
+</body>
+
+</html>
